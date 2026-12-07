@@ -49,6 +49,27 @@ The command rebuilds:
 - `outputs/figures/`: main figures and supplementary figure.
 - `outputs/tables/`: main tables and supplementary workbook.
 
+## Additional sensitivity analyses
+
+Use Python 3.11 in a separate environment for the CHB technical and cirrhosis covariate analyses. From the repository root:
+
+```bash
+python3 -m pip install -r requirements-sensitivity.txt
+
+python3 scripts/aom_chb_technical_sensitivity.py \
+  data/prjdb36442/merged_pathabundance.tsv.gz \
+  data/prjdb36442/sample_manifest.tsv \
+  data/prjdb36442/chb_processed_reads.tsv \
+  outputs/sensitivity
+
+python3 scripts/aom_qin_covariate_sensitivity.py \
+  data/qinn2014 outputs/sensitivity
+```
+
+The CHB script writes `chb_qc.tsv`, `chb_technical_models.tsv`, and `chb_clr_grid.tsv` for the community-level pathway fractions, covariate models, and centred log-ratio sensitivity analyses. The accompanying read counts are MetaPhlAn processed-read counts, not HUMAnN mapping rates.
+
+The cirrhosis script writes `qin_adjustment.tsv` and `qin_covariates.tsv`. It compares unadjusted and age-, sex- and BMI-adjusted estimates in the same participants, including the comparison restricted to HBV-coded cases and the analysis omitting one case with discordant diagnosis fields. These additional analyses are not part of the v1.0.5 Zenodo archive.
+
 ## Data sources
 
 - PRJDB36442: public CHB shotgun metagenomic pathway profiles and sample grouping reported by the source study.
