@@ -29,7 +29,7 @@ Version 1.0.4 removes in-figure explanatory text from the cohort contrast figure
 
 Version 1.0.5 documents pathway-resource versions and multiplicity wording in the supplementary statistical-methods table: https://doi.org/10.5281/zenodo.21395890
 
-Version 1.0.6 adds sensitivity analyses for CHB profiling metrics and cirrhosis covariates. It corrects the community-level HUMAnN output fractions in the previous workbook, which mixed community and taxon-stratified rows. This correction does not change the pathway scores or unadjusted contrasts.
+Version 1.0.6 adds sensitivity analyses for CHB profiling metrics and cirrhosis covariates. It corrects the community-level HUMAnN output fractions in the previous workbook, which mixed community and taxon-stratified rows. This correction does not change the pathway scores or unadjusted contrasts. The release is archived at https://doi.org/10.5281/zenodo.24918981.
 
 ## Reproduce the analysis
 
