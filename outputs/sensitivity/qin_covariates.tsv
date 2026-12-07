@@ -1,0 +1,3 @@
+Group	n	Median age (years)	Age range (years)	Male n (%)	Median BMI	BMI range	Recorded alcohol use n	HBV code present n	Ascites code present n	Child-Pugh score recorded n	Child-Pugh range	Medication field populated n
+Cirrhosis	123	49.0	18 to 78	84 (68.3%)	22.43	15.94 to 35.16	34	99	66	123	5 to 14	57
+Healthy	114	41.5	23 to 70	72 (63.2%)	21.48	17.85 to 26.89	0	0	0	0		0

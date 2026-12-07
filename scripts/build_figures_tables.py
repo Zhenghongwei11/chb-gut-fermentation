@@ -318,6 +318,7 @@ def unmapped_unintegrated() -> pd.DataFrame:
         opener = gzip.open if path.suffix == ".gz" else open
         with opener(path, "rt") as handle:
             raw = pd.read_csv(handle, sep="\t")
+        raw = raw.loc[~raw.iloc[:, 0].astype(str).str.contains("|", regex=False)]
         feature = raw.iloc[:, 0].astype(str).map(feature_to_id)
         values = raw.iloc[:, 1:].astype(float)
         total = values.sum(axis=0).replace(0, np.nan)
@@ -909,7 +910,7 @@ def checklist_rows(kind: str) -> pd.DataFrame:
 
 def unmapped_unintegrated_submission() -> pd.DataFrame:
     out = unmapped_unintegrated().copy()
-    out = out.rename(columns={"median_fraction": "median_fraction_of_total_pathway_output"})
+    out = out.rename(columns={"median_fraction": "median_fraction_of_unstratified_pathway_output"})
     source_map = {
         "PRJDB36442": "pathway abundance output generated for this reanalysis",
         "LoombaR_2017": "curatedMetagenomicData processed pathway_abundance export",
@@ -918,7 +919,8 @@ def unmapped_unintegrated_submission() -> pd.DataFrame:
     out.insert(1, "source", out["cohort"].map(source_map))
     out["analysis_handling"] = np.where(
         out["feature_rows_present"].astype(int) > 0,
-        "Excluded before within-sample renormalisation; sensitivity was limited to available exported pathway rows.",
+        "Fractions are based on community-level pathway output, including both special rows, not on reads. "
+        "Special rows were excluded before pathway-score normalisation.",
         "Feature class not present in the processed matrix available for this analysis.",
     )
     return out

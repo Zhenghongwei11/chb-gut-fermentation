@@ -29,9 +29,11 @@ Version 1.0.4 removes in-figure explanatory text from the cohort contrast figure
 
 Version 1.0.5 documents pathway-resource versions and multiplicity wording in the supplementary statistical-methods table: https://doi.org/10.5281/zenodo.21395890
 
+Version 1.0.6 adds sensitivity analyses for CHB profiling metrics and cirrhosis covariates. It corrects the community-level HUMAnN output fractions in the previous workbook, which mixed community and taxon-stratified rows. This correction does not change the pathway scores or unadjusted contrasts.
+
 ## Reproduce the analysis
 
-Install Python dependencies:
+Use Python 3.9–3.12 and install the listed dependencies:
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -48,10 +50,11 @@ The command rebuilds:
 - `outputs/results/`: cohort-specific module scores, effect estimates, leave-one-out analyses, pathway-member summaries, and random-module calibrations.
 - `outputs/figures/`: main figures and supplementary figure.
 - `outputs/tables/`: main tables and supplementary workbook.
+- `outputs/sensitivity/`: CHB technical models and CLR sensitivity, and cirrhosis covariate models and summaries.
 
 ## Additional sensitivity analyses
 
-Use Python 3.11 in a separate environment for the CHB technical and cirrhosis covariate analyses. From the repository root:
+To run just these analyses from the repository root:
 
 ```bash
 python3 -m pip install -r requirements-sensitivity.txt
@@ -68,7 +71,9 @@ python3 scripts/aom_qin_covariate_sensitivity.py \
 
 The CHB script writes `chb_qc.tsv`, `chb_technical_models.tsv`, and `chb_clr_grid.tsv` for the community-level pathway fractions, covariate models, and centred log-ratio sensitivity analyses. The accompanying read counts are MetaPhlAn processed-read counts, not HUMAnN mapping rates.
 
-The cirrhosis script writes `qin_adjustment.tsv` and `qin_covariates.tsv`. It compares unadjusted and age-, sex- and BMI-adjusted estimates in the same participants, including the comparison restricted to HBV-coded cases and the analysis omitting one case with discordant diagnosis fields. These additional analyses are not part of the v1.0.5 Zenodo archive.
+The cirrhosis script writes `qin_adjustment.tsv` and `qin_covariates.tsv`. It compares unadjusted and age-, sex- and BMI-adjusted estimates in the same participants, including the comparison restricted to HBV-coded cases and the analysis omitting one case with discordant diagnosis fields.
+
+The matched-set analyses use the pathway identifier to order tied matching characteristics and to order the sampling pools. For the NAFLD six-pathway definition (five available members), the absolute matched-set empirical P value is 0.112577 under this implementation. The matched-set procedure holds the observed group labels fixed; its P value is not a label-permutation test.
 
 ## Data sources
 

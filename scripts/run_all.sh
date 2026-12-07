@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-rm -rf outputs/results outputs/figures outputs/tables
+rm -rf outputs/results outputs/figures outputs/tables outputs/sensitivity
 
 mkdir -p outputs/results/prjdb36442/conservative \
   outputs/results/prjdb36442/expanded \
@@ -57,5 +57,13 @@ python3 scripts/score_processed_binary_modules.py \
   --contrast cirrhosis_minus_healthy
 
 python3 scripts/build_figures_tables.py
+
+python3 scripts/aom_chb_technical_sensitivity.py \
+  data/prjdb36442/merged_pathabundance.tsv.gz \
+  data/prjdb36442/sample_manifest.tsv \
+  data/prjdb36442/chb_processed_reads.tsv \
+  outputs/sensitivity
+
+python3 scripts/aom_qin_covariate_sensitivity.py data/qinn2014 outputs/sensitivity
 
 printf 'Rebuilt analysis outputs in %s/outputs\n' "$ROOT"
